@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sharon Caroline 🌸</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --pink:       #ffb7c5;
+      --pink-dark:  #e8758a;
+      --pink-light: #fff0f5;
+      --lavender:   #c9b6e4;
+      --lav-dark:   #9b7fc7;
+      --peach:      #ffd6a5;
+      --white:      #ffffff;
+      --text:       #5a3a4a;
+      --muted:      #a07080;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: var(--text);
+      background-color: var(--pink-light);
+      background-image:
+        radial-gradient(circle at 5% 10%, rgba(201,182,228,.3) 0%, transparent 35%),
+        radial-gradient(circle at 95% 90%, rgba(255,183,197,.4) 0%, transparent 35%);
+      background-attachment: fixed;
+    }
+
+    /* ── FLOWER INTRO ── */
+    #flower-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background-color: #ffe4f0;
+      background-image: radial-gradient(circle at 50% 50%, #ffd6e8 0%, #ffe4f0 60%);
+      transition: opacity .8s ease;
+    }
+    #flower-screen.hide { opacity: 0; pointer-events: none; }
+
+    .flower-text {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.2rem;
+      color: var(--pink-dark);
+      z-index: 2;
+      animation: pulse 1s ease-in-out infinite alternate;
+    }
+    @keyframes pulse {
+      from { transform: scale(1);    opacity: .8; }
+      to   { transform: scale(1.08); opacity: 1;  }
+    }
+
+    #flower-petals { position: absolute; inset: 0; pointer-events: none; }
+    #flower-petals span {
+      position: absolute;
+      top: -70px;
+      display: inline-block;
+      animation: petalFall linear forwards;
+      user-select: none;
+    }
+    @keyframes petalFall {
+      0%   { transform: translateY(0) rotate(0deg) scale(1);      opacity: 1; }
+      80%  { opacity: 1; }
+      100% { transform: translateY(115vh) rotate(540deg) scale(.5); opacity: 0; }
+    }
+
+    /* ── MAIN CONTENT ── */
+    #main-content { opacity: 0; transition: opacity .8s ease; }
+    #main-content.show { opacity: 1; }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .9rem 2.5rem;
+      background-color: rgba(255,240,245,.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid var(--pink);
+    }
+    .nav-logo {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.3rem;
+      color: var(--pink-dark);
+      text-decoration: none;
+    }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul li a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: .9rem;
+      font-weight: 800;
+      transition: color .2s;
+    }
+    nav ul li a:hover { color: var(--pink-dark); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,183,197,.55) 1.5px, transparent 1.5px);
+      background-size: 30px 30px;
+      pointer-events: none;
+    }
+    .hero-deco {
+      position: absolute;
+      font-size: 3rem;
+      animation: floatY 3s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .top-left  { top: 2rem;    left: 2rem;  animation-delay: 0s; }
+    .top-right { top: 2rem;    right: 2rem; animation-delay: .8s; }
+    .bot-left  { bottom: 2rem; left: 2rem;  animation-delay: 1.4s; }
+    .bot-right { bottom: 2rem; right: 2rem; animation-delay: .4s; }
+    @keyframes floatY {
+      0%,100% { transform: translateY(0); }
+      50%     { transform: translateY(-14px); }
+    }
+
+    .hero-tag {
+      font-size: .88rem;
+      letter-spacing: .18em;
+      color: var(--lav-dark);
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .nama-kotak {
+      padding: 1.6rem 3.2rem;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 2;
+      border: 4px solid var(--pink-dark);
+      border-radius: 12px;
+      background-color: var(--white);
+      background-image: linear-gradient(135deg, #fff5f8 0%, #fce4f0 100%);
+      box-shadow: 7px 7px 0 var(--lavender);
+    }
+    .nama-kotak h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      color: var(--pink-dark);
+      line-height: 1.3;
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 1.6rem;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-pills {
+      display: flex;
+      gap: .8rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-pills span {
+      padding: .4rem 1.3rem;
+      font-size: .85rem;
+      font-weight: 800;
+      background-color: var(--pink);
+      border: 2px solid var(--pink-dark);
+      border-radius: 999px;
+      color: var(--text);
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 2rem; }
+    section:nth-child(even) {
+      background-color: #f3eeff;
+      background-image: radial-gradient(circle at 90% 10%, rgba(201,182,228,.25) 0%, transparent 50%);
+    }
+    .section-wrap { max-width: 1000px; margin: 0 auto; }
+    .section-title {
+      font-family: 'Pacifico', cursive;
+      font-size: 2rem;
+      color: var(--pink-dark);
+      margin-bottom: .7rem;
+    }
+    .section-sub { color: var(--muted); font-size: .95rem; font-weight: 700; margin-bottom: 2rem; }
+
+    /* ── TENTANG ── */
+    .tentang-card {
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+      padding: 2rem;
+      border: 3px solid var(--pink);
+      border-radius: 20px;
+      background-color: var(--white);
+      box-shadow: 8px 8px 0 var(--pink);
+    }
+    .foto-wrap {
+      flex: 0 0 200px;
+      border: 4px solid var(--lavender);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 4px 4px 0 var(--pink-dark);
+    }
+    .foto-wrap img { width: 100%; display: block; object-fit: cover; }
+    .tentang-text { flex: 1 1 260px; }
+    .tentang-text p { color: var(--text); margin-bottom: .9rem; font-size: .97rem; line-height: 1.8; }
+    strong { color: var(--pink-dark); }
+    em { color: var(--lav-dark); font-style: italic; }
+    mark { background-color: var(--peach); color: var(--text); padding: 0 4px; border-radius: 4px; }
+    a { color: var(--lav-dark); font-weight: 800; }
+    a:hover { color: var(--pink-dark); }
+
+    /* ── TABEL ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.5rem;
+      border: 3px solid var(--pink);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    table thead { background-color: var(--pink); }
+    table thead th {
+      padding: .9rem 1.2rem;
+      text-align: left;
+      font-size: .9rem;
+      font-weight: 800;
+      color: var(--text);
+      border-right: 1px solid rgba(255,255,255,.5);
+    }
+    table thead th:last-child { border-right: none; }
+    table tbody tr { border-bottom: 1px solid rgba(255,183,197,.4); transition: background-color .15s; }
+    table tbody tr:hover { background-color: rgba(255,183,197,.15); }
+    table tbody td {
+      padding: .85rem 1.2rem;
+      font-size: .93rem;
+      color: var(--text);
+      border-right: 1px solid rgba(255,183,197,.3);
+    }
+    table tbody td:last-child { border-right: none; }
+    .bar {
+      width: 100%; height: 10px;
+      background-color: rgba(255,183,197,.35);
+      border-radius: 99px;
+      border: 1px solid var(--pink);
+      overflow: hidden;
+    }
+    .bar span {
+      display: block; height: 100%;
+      background: linear-gradient(90deg, var(--pink-dark), var(--lavender));
+      border-radius: 99px;
+    }
+    .badge { display: inline-block; padding: .25rem .75rem; border-radius: 99px; font-size: .78rem; font-weight: 800; }
+    .badge.green  { background-color: #d4f5e2; color: #1d7a47; border: 1.5px solid #7ec8a4; }
+    .badge.yellow { background-color: #fff3cd; color: #9a6800; border: 1.5px solid #ffd166; }
+
+    /* ── HOBI ── */
+    .hobi-grid { display: flex; flex-wrap: wrap; gap: 1.4rem; }
+    .hobi-card {
+      flex: 1 1 210px;
+      text-align: center;
+      padding: 1.8rem 1.2rem;
+      border-radius: 20px;
+      background-color: var(--white);
+      border: 2.5px solid var(--pink);
+      box-shadow: 4px 4px 0 var(--lavender);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .hobi-card:hover { transform: translateY(-6px); box-shadow: 6px 8px 0 var(--pink-dark); border-color: var(--pink-dark); }
+    .hobi-icon { font-size: 2.4rem; display: block; margin-bottom: .7rem; }
+    .hobi-card h3 { font-family: 'Pacifico', cursive; font-size: 1rem; color: var(--pink-dark); margin-bottom: .4rem; }
+    .hobi-card p { font-size: .85rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── MINI ME ── */
+    .mini-me-card {
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+      padding: 2rem;
+      border: 3px solid var(--lavender);
+      border-radius: 20px;
+      background-color: var(--white);
+      box-shadow: 8px 8px 0 var(--lavender);
+    }
+    .mini-me-card .foto-wrap {
+      flex: 0 0 200px;
+    }
+    .mini-me-content { flex: 1 1 260px; }
+    .mini-me-content .section-sub { margin-bottom: 1rem; }
+
+    /* ── TEMAN ── */
+    .teman-grid { display: flex; flex-wrap: wrap; gap: 1.4rem; justify-content: center; }
+    .teman-card {
+      flex: 0 0 160px;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      border-radius: 20px;
+      background-color: var(--white);
+      border: 2.5px solid var(--lavender);
+      box-shadow: 4px 4px 0 var(--pink);
+      transition: transform .2s;
+    }
+    .teman-card:hover { transform: translateY(-5px); }
+    .teman-card img {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      margin: 0 auto .8rem;
+      border: 3px solid var(--pink-dark);
+    }
+    .teman-card h3 { font-family: 'Pacifico', cursive; font-size: .95rem; color: var(--lav-dark); margin-bottom: .3rem; }
+    .teman-card p { font-size: .8rem; color: var(--muted); }
+
+    /* ── FORM ── */
+    .kontak-form { max-width: 640px; display: flex; flex-direction: column; gap: 1.4rem; }
+    fieldset {
+      border: 2.5px solid var(--pink);
+      border-radius: 16px;
+      background-color: var(--white);
+      padding: 1.5rem 1.8rem;
+    }
+    legend { font-family: 'Pacifico', cursive; font-size: .95rem; color: var(--pink-dark); padding: 0 .6rem; }
+    .form-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .form-group { display: flex; flex-direction: column; gap: .4rem; flex: 1 1 200px; margin-top: .9rem; }
+    label { font-size: .85rem; font-weight: 800; color: var(--text); }
+    input[type="text"], input[type="email"], textarea {
+      padding: .65rem 1rem;
+      font-family: 'Nunito', sans-serif;
+      font-size: .93rem;
+      color: var(--text);
+      outline: none;
+      width: 100%;
+      background-color: var(--pink-light);
+      border: 2px solid var(--pink);
+      border-radius: 10px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    input:focus, textarea:focus { border-color: var(--pink-dark); box-shadow: 0 0 0 3px rgba(232,117,138,.15); }
+    textarea { resize: vertical; }
+    button[type="submit"] {
+      align-self: flex-start;
+      padding: .75rem 2.2rem;
+      font-family: 'Pacifico', cursive;
+      font-size: 1rem;
+      cursor: pointer;
+      background-color: var(--pink-dark);
+      border: 2.5px solid var(--pink-dark);
+      border-radius: 999px;
+      color: var(--white);
+      box-shadow: 4px 4px 0 var(--lavender);
+      transition: all .2s;
+    }
+    button[type="submit"]:hover { background-color: var(--lav-dark); border-color: var(--lav-dark); transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--pink); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      background-color: #ffe4f0;
+      border-top: 3px solid var(--pink);
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+      font-size: .9rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    footer strong { color: var(--pink-dark); }
+    footer a { color: var(--lav-dark); text-decoration: none; font-weight: 800; }
+    footer a:hover { color: var(--pink-dark); }
+
+    @media (max-width: 700px) {
+      nav ul { gap: .9rem; }
+      nav ul li a { font-size: .75rem; }
+      .tentang-card { flex-direction: column; }
+      .mini-me-card { flex-direction: column; }
+      .foto-wrap { flex: unset; width: 100%; }
+      .nama-kotak { padding: 1.2rem 1.5rem; }
+      .hero-deco { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="flower-screen">
+    <div id="flower-petals"></div>
+    <p class="flower-text">🌸 Selamat Datang 🌸</p>
+  </div>
+
+  <div id="main-content">
+
+    <nav>
+      <a href="#hero" class="nav-logo">✿ SC ✿</a>
+      <ul>
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#keahlian">Keahlian</a></li>
+        <li><a href="#hobi">Hobi</a></li>
+        <li><a href="#teman">Teman</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </nav>
+
+    <section id="hero">
+      <div class="hero-deco top-left">🌷</div>
+      <div class="hero-deco top-right">🌸</div>
+      <div class="hero-deco bot-left">🌼</div>
+      <div class="hero-deco bot-right">🌺</div>
+      <p class="hero-tag">✦ HALO SEMUANYA! ✦</p>
+      <div class="nama-kotak">
+        <h1>Sharon Caroline<br />Pardede</h1>
+      </div>
+      <p class="hero-sub">Mahasiswa Sistem Informasi 💻 · Universitas Prima Indonesia</p>
+      <div class="hero-pills">
+        <span>🎓 Semester 2</span>
+        <span>💖 Web Dev</span>
+        <span>✨ Medan</span>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="tentang">
+      <div class="section-wrap">
+        <h2 class="section-title">🌸 About Me</h2>
+        <div class="tentang-card">
+          <div class="foto-wrap">
+            <img src="https://i.ibb.co.com/v448wLqh/Whats-App-Image-2026-04-22-at-19-35-02.jpg" alt="Foto Sharon" />
+          </div>
+          <div class="tentang-text">
+            <p>Haiiii! Aku <strong>Sharon Caroline Pardede</strong>, biasa dipanggil <em>Sharon</em>. 🌷</p>
+            <p>Aku mahasiswa semester 2 jurusan <mark>Sistem Informasi</mark> di <strong>Universitas Prima Indonesia (UNPRI)</strong>, Medan.</p>
+            <p>I'm really into coding these days. <strong>HTML</strong>, <strong>CSS</strong>, dan <strong>JavaScript</strong> karena pengen bisa bikin website yang keren dan cantik! 💕</p>
+            <p>Kepribadianku <em>happy as always (sometimes crying a lot)</em>, dan selalu penasaran sama hal baru! ✨</p>
+            <p>Dulu coding felt so not me, sempat mikir salah jurusan juga. Tapi makin dijalanin, ternyata ada banyak stress—dan juga banyak peluang. So now, I'm just learning to enjoy it.</p>
+            <p>U can find me: <a href="https://github.com/sharoncrline-beep" target="_blank">GitHub</a> · <a href="https://www.instagram.com/sharoncrlne?igsh=MW1nbDlod3lpdGRlMA==" target="_blank">Instagram</a> · <a href="mailto:sharoncrline@email.com">Email</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KEAHLIAN -->
+    <section id="keahlian">
+      <div class="section-wrap">
+        <h2 class="section-title">✨ Keahlian</h2>
+        <table>
+          <thead>
+            <tr><th>Bidang</th><th>Kategori</th><th>Progress</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>HTML</strong> 🌐</td><td>Markup</td>
+              <td><div class="bar"><span style="width:85%"></span></div></td>
+              <td><span class="badge green">Aktif Belajar</span></td>
+            </tr>
+            <tr>
+              <td><strong>CSS3</strong> 🎨</td><td>Styling</td>
+              <td><div class="bar"><span style="width:70%"></span></div></td>
+              <td><span class="badge green">Aktif Belajar</span></td>
+            </tr>
+            <tr>
+              <td><strong>JavaScript</strong> ⚡</td><td>Programming</td>
+              <td><div class="bar"><span style="width:30%"></span></div></td>
+              <td><span class="badge yellow">Aktif Belajar</span></td>
+            </tr>
+            <tr>
+              <td><strong>Figma</strong> 🖌️</td><td>Design</td>
+              <td><div class="bar"><span style="width:50%"></span></div></td>
+              <td><span class="badge yellow">Aktif Belajar</span></td>
+            </tr>
+            <tr>
+              <td><strong>Menulis</strong> 🌸</td><td>Novel</td>
+              <td><div class="bar"><span style="width:100%"></span></div></td>
+              <td><span class="badge green">PRO BANGET!!!</span></td>
+            </tr>
+            <tr>
+              <td colspan="2" style="text-align:center;font-weight:800;">Total Dipelajari</td>
+              <td colspan="2" style="text-align:center;font-weight:800;">5 Bidang 🎉</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MINI ME -->
+    <section id="minime">
+      <div class="section-wrap">
+        <h2 class="section-title">🌸 Mini Me</h2>
+        <div class="mini-me-card">
+          <div class="foto-wrap">
+            <img src="https://i.ibb.co.com/tMm0vn2B/mini.jpg" alt="Mini Me" />
+          </div>
+          <div class="mini-me-content">
+            <p class="section-sub">
+              Dulu aku dipanggil Olin, a small part of Caroline. Just a little version of me with simple dreams.
+              Sekarang, aku lagi berusaha 100% to make that little version of me feel proud…
+              even though I'm still figuring things out. It's okay to take it slow—progress is still progress. 🐣
+            </p>
+            <p class="section-sub">
+              And maybe that's enough for now. Just being here, learning, and growing step by step. 🌱
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOBI -->
+    <section id="hobi">
+      <div class="section-wrap">
+        <h2 class="section-title">🎀 Hobi Aku</h2>
+        <p class="section-sub">Hal-hal yang bikin aku happy setiap hari! 💕</p>
+        <div class="hobi-grid">
+          <div class="hobi-card"><span class="hobi-icon">🎨</span><h3>Digital Art</h3><p>Art holds what I can't say</p></div>
+          <div class="hobi-card"><span class="hobi-icon">📚</span><h3>Reading</h3><p>Reading is my quiet escape!</p></div>
+          <div class="hobi-card"><span class="hobi-icon">🎵</span><h3>Listen Music</h3><p>Music help me a lot!</p></div>
+          <div class="hobi-card"><span class="hobi-icon">📝</span><h3>Writing</h3><p>I heal through words</p></div>
+          <div class="hobi-card"><span class="hobi-icon">⛰️</span><h3>Hiking</h3><p>The mountains quiet my mind.</p></div>
+          <div class="hobi-card"><span class="hobi-icon">🍪</span><h3>Baking</h3><p>Stirring slowly, feeling better</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEMAN -->
+    <section id="teman">
+      <div class="section-wrap">
+        <h2 class="section-title">👯 GIRLHOOD (-1😋)</h2>
+        <p class="section-sub">Close, in the quietest way! 🫶</p>
+        <div class="teman-grid">
+          <div class="teman-card">
+            <img src="https://i.ibb.co.com/TxjjVfR5/Whats-App-Image-2026-04-22-at-19-34-01.jpg" alt="Ulik" />
+            <h3>Ulik</h3>
+            <p>Best friend dari SMP banget nihhh! Sahabat Kandung 👯‍♀️💖</p>
+          </div>
+          <div class="teman-card">
+            <img src="https://i.ibb.co.com/DHRHDX53/Whats-App-Image-2026-04-22-at-19-33-26.jpg" alt="Marr" />
+            <h3>Marr</h3>
+            <p>Partner galau 24/7 💔🫠😶‍🌫️</p>
+          </div>
+          <div class="teman-card">
+            <img src="https://i.ibb.co.com/mCszvVsY/Whats-App-Image-2026-04-22-at-19-32-43.jpg" alt="Amek" />
+            <h3>Amek</h3>
+            <p>Sefrekuensi dari SMA kalau ini mah 😆💗</p>
+          </div>
+          <div class="teman-card">
+            <img src="https://i.ibb.co.com/JhvtSm1/Whats-App-Image-2026-04-22-at-19-32-15.jpg" alt="Fajar" />
+            <h3>Fajar</h3>
+            <p>My One And Only! ADEKKK 😍🤪🤭</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section id="kontak">
+      <div class="section-wrap">
+        <h2 class="section-title">💌 Hubungi Aku</h2>
+        <p class="section-sub">Yuk ngobrol! Aku senang kenalan sama orang baru 🌸</p>
+        <form action="#" method="post" class="kontak-form">
+          <fieldset>
+            <legend>✉ Info Pengirim</legend>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nama">Nama Kamu</label>
+                <input type="text" id="nama" name="nama" placeholder="Siapa namamu? 🌷" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="email@kamu.com 💌" required />
+              </div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>💬 Pesan</legend>
+            <div class="form-group">
+              <label for="pesan">Mau bilang apa? 😊</label>
+              <textarea id="pesan" name="pesan" rows="4" placeholder="Tulis pesanmu di sini..."></textarea>
+            </div>
+          </fieldset>
+          <button type="submit">Kirim Pesan 🌸</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <p>🌸 Made with love by <strong>Sharon</strong> 🌸</p>
+      <p>
+        <a href="mailto:sharoncrline@email.com">📧 Email</a> &nbsp;·&nbsp;
+        <a href="https://github.com/sharoncrline-beep" target="_blank">🐙 GitHub</a> &nbsp;·&nbsp;
+        <a href="https://www.instagram.com/sharoncrlne?igsh=MW1nbDlod3lpdGRlMA==" target="_blank">📱 Instagram</a>
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    const emojis = ['🌸','🌺','🌷','🌼','🌹','💐','🪷','🏵️'];
+    const wrap = document.getElementById('flower-petals');
+    for (let i = 0; i < 45; i++) {
+      const el = document.createElement('span');
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left   = Math.random() * 100 + 'vw';
+      el.style.fontSize = (1.2 + Math.random() * 2.2) + 'rem';
+      el.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+      el.style.animationDelay    = (Math.random() * 1.5) + 's';
+      wrap.appendChild(el);
+    }
+    setTimeout(() => {
+      document.getElementById('flower-screen').classList.add('hide');
+      document.getElementById('main-content').classList.add('show');
+    }, 3000);
+  </script>
+
+</body>
+</html>
